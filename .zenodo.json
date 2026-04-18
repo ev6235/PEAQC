@@ -1,0 +1,30 @@
+{
+  "title": "PEAQC Data",
+  "description": "Data and code for Passive Environment-Assisted Quantum Communication. Contains optimization protocols for SDP problem (Fig 3 results) as well as data for Fig 3. Also contains code to compute various coherent information and entanglement fidelity bounds mentioned throughout the paper.",
+  "creators": [
+    {
+      "name": "Voss, Evelyn",
+      "affiliation": "University of Chicago",
+      "orcid": "0009-0004-6827-6481"
+    },
+    {
+        "name": "Li, Bikun",
+        "affiliation": "University of Chicago",
+        "orcid": "0000-0001-5044-3131"
+    },
+    {
+        "name": "Wang, Zhaoyou",
+        "affiliation": "University of Chicago",
+        "orcid": "0000-0001-8573-6970"
+    },
+    {
+        "name": "Jiang, Liang",
+        "affiliation": "University of Chicago",
+        "orcid": "0000-0002-0000-9342"
+      }
+  ],
+  "keywords": ["entanglement fidelity", "coherent information", "density matrices", "encoding/decoding", "quantum channel"],
+  "license": "cc-by-4.0",
+  "upload_type": "dataset",
+  "access_right": "open"
+}
