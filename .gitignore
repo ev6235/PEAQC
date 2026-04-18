@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# MATLAB
+*.asv
+*.m~
+
+# Jupyter
+.ipynb_checkpoints/
+__pycache__/
+
+# Python build artifacts
+*.egg-info/
+build/
+dist/
+*.pyc
+
+# Conda environment
+.conda/
+
+# VSCode
+.vscode/
