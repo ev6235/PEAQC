@@ -52,7 +52,7 @@ function randenc_sqcatopt(n, d, n_avg, alpha, z, eta, r) % n = channel dim, d = 
     T_E = choi_to_sup(C_E, d, n);
    
     disp(a);
-    sqcenvsave_rho(n, C_D, C_E, r, 1, t, alphar, zr);
+    sqcenvsave_rho(n, C_D, C_E, r, 1, t, alphar, zr, n_avg);
 
     % Following iterations denoted by a
 
@@ -66,7 +66,7 @@ function randenc_sqcatopt(n, d, n_avg, alpha, z, eta, r) % n = channel dim, d = 
 
         disp(a)
     end
-    sqcenvsave_rho(n, C_D, C_E, r, 5, t, alphar, zr);
+    sqcenvsave_rho(n, C_D, C_E, r, 5, t, alphar, zr, n_avg);
 
     for y = 1:45
         a = y + 5;
@@ -78,7 +78,7 @@ function randenc_sqcatopt(n, d, n_avg, alpha, z, eta, r) % n = channel dim, d = 
 
         disp(a)
     end
-   sqcenvsave_rho(n, C_D, C_E, r, 50, t, alphar, zr);
+   sqcenvsave_rho(n, C_D, C_E, r, 50, t, alphar, zr, n_avg);
 
     for y = 1:100
         a = y + 50;
@@ -90,7 +90,7 @@ function randenc_sqcatopt(n, d, n_avg, alpha, z, eta, r) % n = channel dim, d = 
 
         disp(a)
     end
-    sqcenvsave_rho(n, C_D, C_E, r, 150, t, alphar, zr);
+    sqcenvsave_rho(n, C_D, C_E, r, 150, t, alphar, zr, n_avg);
 
 
 end

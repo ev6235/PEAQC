@@ -21,7 +21,11 @@ function optC_E = cenc_optC_Eprot(n, d, n_avg, T_D, T_N, a, r, t, alphar)
 
         cvx_end
      
-    csv_filepath = sprintf('../Save_Folder/cat_%d_%doptval_r%d.csv', alphar, t, r);
+    folder = sprintf('../Save_Folder/Cat_navg%d', n_avg);
+    if ~exist(folder, 'dir')
+        mkdir(folder);
+    end
+    csv_filepath = sprintf('%s/cat_%d_%doptval_r%d.csv', folder, alphar, t, r);
     optC_E = C_E;
     optimal_values(1:150,1) = reshape(1:150,150,1);
     optimal_values(a, 2) = cvx_optval;

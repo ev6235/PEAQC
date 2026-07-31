@@ -1,4 +1,4 @@
-function coh_info_sqcat(eta, r, alpha, n, z)
+function coh_info_sqcat(eta, r, alpha, n, z, n_avg)
     thisDir = fileparts(mfilename('fullpath'));
     addpath(fullfile(thisDir, '..', 'Operators_States_Matrices'));
 
@@ -6,7 +6,7 @@ function coh_info_sqcat(eta, r, alpha, n, z)
     t = round(eta * 1000);
     alphar = round(alpha * 10);
     zr = round(z * 10);
-    filepathCE = sprintf('../Save_Folder/sqcat_r%d_a%d_z%d_E%d_i1.mat', r, alphar, zr, t);
+    filepathCE = sprintf('../Save_Folder/SqCat_navg%d/sqcat_r%d_a%d_z%d_E%d_i150.mat', n_avg, r, alphar, zr, t);
     dataCE = load(filepathCE);      
     rho_CE = dataCE.rhoCE;
 
@@ -30,7 +30,7 @@ function coh_info_sqcat(eta, r, alpha, n, z)
     
 
     % save values
-    csv_filepath = sprintf('../Save_Folder/sqcat_cohinf_r%d_z%d_a%d.csv', r, zr, alphar);
+    csv_filepath = sprintf('../Save_Folder/SqCat_navg%d/sqcat_cohinf_r%d_z%d_a%d.csv', n_avg, r, zr, alphar);
     eta_rounded = round(eta * 1000) / 1000;
     disp(['Rounded eta: ', num2str(eta_rounded)]);
 
@@ -38,7 +38,7 @@ function coh_info_sqcat(eta, r, alpha, n, z)
 
     row = {eta_str, I_C};
 
-    if t == 1
+    if ~isfile(csv_filepath)
         writecell({"Eta", "Coherent Info"}, csv_filepath);
     end
     

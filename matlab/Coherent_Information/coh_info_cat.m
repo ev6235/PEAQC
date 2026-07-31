@@ -1,11 +1,11 @@
-function coh_info_cat(eta, r, alpha, n)
+function coh_info_cat(eta, r, alpha, n, n_avg)
     thisDir = fileparts(mfilename('fullpath'));
     addpath(fullfile(thisDir, '..', 'Operators_States_Matrices'));
 
     % Get optimized encoding rho
     t = round(eta * 1000);
     alphar = round(alpha * 10);
-    filepathCE = sprintf('../Save_Folder/cat_r%d_a%d_E%d_i1.mat', r, alphar, t);
+    filepathCE = sprintf('../Save_Folder/Cat_navg%d/cat_r%d_a%d_E%d_i150.mat', n_avg, r, alphar, t);
     dataCE = load(filepathCE);      
     rho_CE = dataCE.rhoCE;
 
@@ -28,7 +28,7 @@ function coh_info_cat(eta, r, alpha, n)
 
 
     % save values
-    csv_filepath = sprintf('../Save_Folder/cat_cohinf_r%d_a%d.csv', r, alphar);
+    csv_filepath = sprintf('../Save_Folder/Cat_navg%d/cat_cohinf_r%d_a%d.csv', n_avg, r, alphar);
     eta_rounded = round(eta * 1000) / 1000;
     disp(['Rounded eta: ', num2str(eta_rounded)]);
 
@@ -36,7 +36,7 @@ function coh_info_cat(eta, r, alpha, n)
 
     row = {eta_str, I_C};
 
-    if t == 1
+    if ~isfile(csv_filepath)
         writecell({"Eta", "Coherent Info"}, csv_filepath);
     end
 

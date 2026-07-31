@@ -50,7 +50,7 @@ function catoptprot = randenc_catopt(n, d, n_avg, alpha, eta, r) % n = channel d
    
     disp(a);
   
-    cenvsave_rho(n, C_D, C_E, r, alphar, t, 1);
+    cenvsave_rho(n, C_D, C_E, r, alphar, t, 1, n_avg);
 
     % Following iterations denoted by a
 
@@ -64,7 +64,7 @@ function catoptprot = randenc_catopt(n, d, n_avg, alpha, eta, r) % n = channel d
 
         disp(a)
     end
-    cenvsave_rho(n, C_D, C_E, r, alphar, t, 5);
+    cenvsave_rho(n, C_D, C_E, r, alphar, t, 5, n_avg);
 
 
     for y = 1:45
@@ -77,7 +77,7 @@ function catoptprot = randenc_catopt(n, d, n_avg, alpha, eta, r) % n = channel d
 
         disp(a)
     end
-   cenvsave_rho(n, C_D, C_E, r, alphar, t, 50);
+   cenvsave_rho(n, C_D, C_E, r, alphar, t, 50, n_avg);
 
     for y = 1:100
         a = y + 50;
@@ -89,7 +89,7 @@ function catoptprot = randenc_catopt(n, d, n_avg, alpha, eta, r) % n = channel d
 
         disp(a)
     end
-    cenvsave_rho(n, C_D, C_E, r, alphar, t, 150);
+    cenvsave_rho(n, C_D, C_E, r, alphar, t, 150, n_avg);
 
 
 

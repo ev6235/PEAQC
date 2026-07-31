@@ -1,20 +1,20 @@
-function coh_info_fock(eta, r, f_no)
+function coh_info_fock(eta, r, f_no, n_avg)
     thisDir = fileparts(mfilename('fullpath'));
     addpath(fullfile(thisDir, '..', 'Operators_States_Matrices'));
 
     n = 20;
     % Get optimized encoding rho
     t = round(eta * 1000);
-    filepathCE = sprintf('../Save_Folder/fock%d_r%d_E%d_i1.mat', f_no, r, t);
-    dataCE = load(filepathCE);      
+    filepathCE = sprintf('../Save_Folder/Fock1_navg%d/fock%d_r%d_E%d_i150.mat', n_avg, f_no, r, t);
+    dataCE = load(filepathCE);
     rho_CE = dataCE.rhoCE;
     % Get Fock environment state
     rho_e = zeros(n,n);
-    rho_e(f_no,f_no) = 1;
+    rho_e(f_no+1,f_no+1) = 1;
 
     % Get unitary
     U = U_op(n, eta);
-    
+
     % Calculate coherent info
     N = rptr2((U * kron(rho_CE, rho_e) * ctranspose(U)), n, n);
     N_c = rptr1((U * kron(rho_CE, rho_e) * ctranspose(U)), n, n);
@@ -25,7 +25,7 @@ function coh_info_fock(eta, r, f_no)
 
 
     % save values
-    csv_filepath = sprintf('../Save_Folder/fock%d_cohinf_r%d.csv', f_no, r);
+    csv_filepath = sprintf('../Save_Folder/Fock1_navg%d/fock%d_cohinf_r%d.csv', n_avg, f_no, r);
     eta_rounded = round(eta * 1000) / 1000;
     disp(['Rounded eta: ', num2str(eta_rounded)]);
 
@@ -33,7 +33,7 @@ function coh_info_fock(eta, r, f_no)
 
     row = {eta_str, I_C};
 
-    if t == 1
+    if ~isfile(csv_filepath)
         writecell({"Eta", "Coherent Info"}, csv_filepath);
     end
 

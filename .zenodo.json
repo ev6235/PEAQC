@@ -1,6 +1,6 @@
 {
   "title": "PEAQC Data",
-  "description": "Data and code for Passive Environment-Assisted Quantum Communication. Contains optimization protocols for SDP problem (Fig 3 results) as well as data for Fig 3. Also contains code to compute various coherent information and entanglement fidelity bounds mentioned throughout the paper.",
+  "description": "Data and code for Passive Environment-Assisted Quantum Communication. Contains optimization protocols for SDP problem (Fig 3 results) as well as data for Fig 3. Also contains code to compute various coherent information and entanglement fidelity bounds mentioned throughout the paper. Includes code for Figs. 4,7,9,11.",
   "creators": [
     {
       "name": "Voss, Evelyn",
